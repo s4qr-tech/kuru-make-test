@@ -878,3 +878,63 @@ body[data-page=top] .top-mark::before{background:radial-gradient(ellipse 52% 50%
 /* 「和アートセラピー」の下線（ロゴの四季色）を復活 */
 .top-mark::after{content:"";position:absolute;left:50%;bottom:-.2em;transform:translateX(-50%);width:min(30%,380px);height:4px;border-radius:4px;background:linear-gradient(90deg,#63b8a5,#e2c350,#ee8a56,#e98cb5)}
 @media (max-width:900px){.top-mark::after{width:44%;height:3px;bottom:-.24em}}
+
+/* ===== 信頼感の強化（藍の差し色・補助文字を濃く・実績帯・安全と倫理） ===== */
+:root{--navy:#1c2a3a;--mute:#4d463c}
+body[data-page=top] .lab,.lab{color:var(--navy)}
+.more{border-bottom-color:var(--navy);color:var(--navy)}
+.trust{max-width:1100px;margin:0 auto;padding:56px 40px 10px;text-align:center}
+.trust-n{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--navy);border-bottom:1px solid var(--navy)}
+.trust-n li{padding:30px 10px;border-left:1px solid rgba(28,42,58,.22)}
+.trust-n li:first-child{border-left:0}
+.trust-n b{display:block;font-family:var(--lat);font-size:46px;line-height:1.1;color:var(--navy);font-weight:700;letter-spacing:.02em}
+.trust-n b small{font-size:15px;margin-left:4px;font-family:var(--ja);font-weight:500}
+.trust-n span{display:block;margin-top:10px;font-size:13px;letter-spacing:.08em;color:var(--mute)}
+.trust-f{margin-top:12px;font-size:12px;color:var(--mute)}
+.trust-r{margin-top:18px;font-size:13px;line-height:2;color:var(--navy);letter-spacing:.04em}
+.sf{max-width:1100px;margin:60px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.sf li{background:rgba(255,255,255,.72);border-top:3px solid var(--navy);padding:26px 26px 30px}
+.sf li i{display:block;font:700 12px var(--lat);letter-spacing:.14em;color:var(--navy);font-style:normal;margin-bottom:10px}
+.sf li b{display:block;font-size:16px;line-height:1.7;letter-spacing:.05em}
+.sf li p{margin-top:10px;font-size:13px;line-height:2;color:#2b261f}
+@media (max-width:900px){
+  .trust{padding:36px 16px 0}
+  .trust-n{grid-template-columns:repeat(2,1fr)}
+  .trust-n li:nth-child(3){border-left:0}
+  .trust-n li:nth-child(n+3){border-top:1px solid rgba(28,42,58,.22)}
+  .trust-n b{font-size:38px}
+  .sf{grid-template-columns:1fr;gap:16px}
+}
+
+/* ===== 動きを止めるボタン／JOIN US：施設の方を先頭に ===== */
+.joins li:nth-child(2){order:-1}
+.joins .go{display:block;position:relative;z-index:1;margin-top:14px;font-style:normal;font-size:12px;letter-spacing:.08em;color:var(--navy);border-top:1px solid var(--navy);padding-top:12px}
+
+
+/* ===== 施設ページの写真帯・相談パネル ===== */
+.fstrip img{flex:0 0 clamp(240px,28vw,380px);width:clamp(240px,28vw,380px);min-width:0;height:auto;aspect-ratio:3/2;object-fit:cover;scroll-snap-align:start;box-shadow:0 10px 24px -18px rgba(17,17,17,.4)}
+.fstrip img:nth-child(even){margin-top:50px}
+.fcta{text-align:center;padding-bottom:40px}
+.fcta .lead{max-width:760px;margin-left:auto;margin-right:auto}
+@media (max-width:900px){.fstrip img{flex-basis:72vw;width:72vw}.fstrip img:nth-child(even){margin-top:24px}}
+
+/* ===== 動きのスイッチ（小型）／安全と倫理：カードをやめて罫線のリストに ===== */
+.fl-pause{position:absolute;right:96px;bottom:50px;z-index:6;display:flex;align-items:center;gap:8px;background:none;border:0;padding:4px;cursor:pointer;font:500 11px var(--ja);letter-spacing:.08em;color:var(--navy)}
+.fl-pause i{position:relative;width:30px;height:16px;border-radius:16px;background:var(--navy);transition:background .25s}
+.fl-pause i::after{content:"";position:absolute;top:2px;left:16px;width:12px;height:12px;border-radius:50%;background:#fff;transition:left .25s}
+.fl-pause[aria-checked=false] i{background:#a9a59c}
+.fl-pause[aria-checked=false] i::after{left:2px}
+.fl-pause:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+@media (max-width:900px){.fl-pause{right:auto;left:14px;top:80px;bottom:auto}}
+.sf{max-width:1000px;margin:60px auto 0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 70px;border-top:1px solid var(--navy)}
+.sf li{background:none;border-top:0;border-bottom:1px solid rgba(28,42,58,.3);padding:26px 4px 28px;box-shadow:none}
+@media (max-width:900px){.sf{grid-template-columns:1fr;gap:0}}
+
+/* ===== 改行：文節ごとにまとめ、文の途中で不自然に切れないように ===== */
+.nb{display:inline-block}
+.sf p,.efx p,.acc-b p,.callout,.fcta .lead,.trust-f,.joins p{text-wrap:balance}
+
+/* ===== よくある質問：一文ごとに行を分け、読みやすい幅に ===== */
+#faq .acc-b p{max-width:34em}
+#faq .st{display:block;text-wrap:balance;line-height:2.2}
+#faq .st+.st{margin-top:.5em}

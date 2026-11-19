@@ -66,8 +66,17 @@ window.KM_FLOW = [
   //  ・出入りは必ず画面の外で行うので、途中で急に現れたり、消えたりしない
   var DX=-1, DY=0.7, dl=Math.sqrt(DX*DX+DY*DY); DX/=dl; DY/=dl;   // 流れる向き
   var NX=DY, NY=-DX;                                                // 横にずれる向き（流れに直角）
+  // 動きを止めるボタン（読みやすさのため・押すと写真の流れが止まり、もう一度押すと再開）
+  var paused=false, pausedMs=0, pStart=0, top=host.parentNode, pb=document.createElement('button');
+  pb.type='button'; pb.className='fl-pause'; pb.setAttribute('role','switch'); pb.setAttribute('aria-checked','true'); pb.setAttribute('aria-label','写真の動き'); pb.innerHTML='<span>動き</span><i></i>';
+  pb.addEventListener('click',function(){
+    paused=!paused; pb.setAttribute('aria-checked',!paused);
+    if(paused){pStart=performance.now()}else{pausedMs+=performance.now()-pStart}
+  });
+  top.appendChild(pb);
   function frame(now){
-    var W=host.clientWidth,H=host.clientHeight,t=(now-t0)/1000;
+    if(paused){requestAnimationFrame(frame);return}
+    var W=host.clientWidth,H=host.clientHeight,t=(now-t0-pausedMs)/1000;
     // ▼ スマホ（900px以下）：ギャラリーのように、真横（右 → 左）へ一列で流れ続ける（紙吹雪なし・写真は最初の11枚）
     if(mq.matches){
       var half=els.length/2, gap=26, cw=0, cy=H*0.46, spd=(calm?26:40);
