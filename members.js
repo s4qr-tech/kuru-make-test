@@ -1,48 +1,62 @@
-// 仲間ページの描画（データは members-data.js）
+// メンバー：入口／区分ごとの一覧／個人ページの描画（データは members-data.js）
 (function(){
-  var M = window.KM_MEMBERS || {};
-  var PAL = [['#a9d6c9','#f2d9a0'],['#f4b8b0','#f7dfa8'],['#b9c8ea','#e6c5dc'],['#d8e6a8','#a9d6c9'],['#f7dfa8','#f4b8b0'],['#e6c5dc','#b9c8ea']];
+  var M=window.KM_MEMBERS||[], Q=window.KM_QUESTIONS||[];
+  var view=document.body.getAttribute('data-view'), qs=new URLSearchParams(location.search);
+  var G={
+    current:{name:'現役メンバー',en:'CURRENT MEMBER',lead:'手を動かし、耳をかたむける仲間たち',text:'訪問の担当、道具の準備、記録や広報。得意なことは一人ひとりちがいます。丸い画像を押すと、その人の想いと自己紹介が読めます。'},
+    graduate:{name:'卒業メンバー',en:'GRADUATE MEMBER',lead:'卒業しても、つながる先輩たち',text:'学生のころに机を囲んだ経験を持って、それぞれの場所で活躍しています。いまも行事の手伝いや相談で関わってくれています。'},
+    advisor:{name:'顧問',en:'ADVISOR',lead:'活動を見守る、心強い味方',text:'研究の進め方、安全への配慮、運営の確認。専門の立場から助言をいただいています。'}
+  };
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-  function ok(x){return x && x.consent}
-  // 名前の横の【仮】（kari が true で、名前にすでに【仮】が入っていない場合）
-  function kari(x){return (x.kari&&String(x.name).indexOf('【仮')<0)?'<span class="kari">【仮】</span>':''}
-  function pal(i){var p=PAL[i%PAL.length];return '--a:'+p[0]+';--b:'+p[1]}
+  function nm(n){return String(n).split(/(?<=・)/).map(function(p){return '<span class="nb">'+esc(p)+'</span>'}).join('')}
+  function of(g){return M.filter(function(x){return x.group===g})}
+  function url(x){return 'member.html?id='+encodeURIComponent(x.id)}
+  function put(id,v){var e=document.getElementById(id);if(e)e.innerHTML=v}
+  function tab(g){[].forEach.call(document.querySelectorAll('.mtabs a'),function(a){var on=a.getAttribute('data-g')===g;a.classList.toggle('is-on',on);if(on)a.setAttribute('aria-current','true')})}
 
-  // 理事・監事・顧問：顔写真とプロフィールが必須
-  function officer(x,i,lead){
-    var hasPhoto=!!x.photo, hasBio=x.bio&&x.bio.length&&x.bio.join('').indexOf('【仮】')<0;
-    var photo=hasPhoto
-      ? '<img src="'+esc(x.photo)+'" alt="'+esc(x.name)+'（'+esc(x.role)+'）">'
-      : '<div class="ph portrait" style="'+pal(i)+'"><span class="req">PHOTO<br>顔写真（必須）<br><b>提出待ち</b></span></div>';
-    return '<article class="off'+(lead?' off-lead':'')+'">'+
-      '<div class="off-ph">'+photo+'</div>'+
-      '<div class="off-tx">'+
-        '<p class="off-role"><span>'+esc(x.role)+'</span>'+esc(x.en)+'</p>'+
-        '<h3 class="off-name">'+esc(x.name)+kari(x)+(x.kana?'<small>'+esc(x.kana)+'</small>':'')+'</h3>'+
-        '<p class="off-aff">'+esc(x.affil)+'</p>'+
-        (x.duties&&x.duties.length?'<div class="off-duty"><b>役割</b><ul>'+x.duties.map(function(d){return '<li>'+esc(d)+'</li>'}).join('')+'</ul></div>':'')+
-        (x.papers&&x.papers.length?'<div class="off-paper"><b>論文</b>'+x.papers.map(function(a){return '<a href="'+esc(a.url)+'" target="_blank" rel="noopener">'+esc(a.t)+'<span>PDF ↗</span></a>'}).join('')+'</div>':'')+
-        '<div class="off-bio">'+(x.bio||[]).map(function(b){return '<p>'+esc(b)+'</p>'}).join('')+'</div>'+
-        (x.msg?'<p class="off-msg"><b>想い</b>'+esc(x.msg)+'</p>':'')+
-        '<p class="off-st">'+(hasPhoto?'':'<span>顔写真：提出待ち</span>')+(hasBio?'':'<span>プロフィール：仮原稿（本人確認待ち）</span>')+'</p>'+
-      '</div></article>';
+  if(view==='index'){
+    [].forEach.call(document.querySelectorAll('[data-peek]'),function(el){
+      el.innerHTML=of(el.getAttribute('data-peek')).slice(0,3).map(function(x){return '<img src="'+esc(x.icon)+'" alt="">'}).join('');
+    });
+    var F=[['特別養護老人ホーム','A施設【仮・施設名】','【仮】◯◯市　／　協力：2025年度〜','ロビーで作品展を開催してくださっています。【仮】'],
+           ['グループホーム','B施設【仮・施設名】','【仮】◯◯市　／　協力：2026年〜','七夕飾りを、利用者さんと一緒につくりました。【仮】'],
+           ['デイサービス','大阪のデイサービス施設【仮・施設名】','大阪府　／　協力：2026年〜','ハロウィンイベントを一緒に開催しました。【仮】']];
+    put('m-facilities',F.map(function(f){return '<li class="fac"><p class="fac-k">'+f[0]+'</p><h3>'+f[1]+'</h3><p class="fac-m">'+f[2]+'</p><p class="fac-n">'+f[3]+'</p></li>'}).join(''));
   }
-  function put(id,html){var e=document.getElementById(id);if(e)e.innerHTML=html}
 
-  put('m-directors',(M.directors||[]).filter(ok).map(function(x,i){return officer(x,i,i===0)}).join(''));
-  put('m-auditors',(M.auditors||[]).filter(ok).map(function(x,i){return officer(x,i+3)}).join(''));
-  put('m-advisors',(M.advisors||[]).filter(ok).map(function(x,i){return officer(x,i+4)}).join(''));
+  if(view==='list'){
+    var g=G[qs.get('g')]?qs.get('g'):'current', info=G[g];
+    tab(g);
+    put('g-name',info.name);put('g-en',info.en);put('g-lead',info.lead);put('g-text',info.text+'<br>※ 掲載内容はすべてデモ（仮）です。【仮】');
+    document.title=info.name+'｜kuru.make';
+    put('m-grid',of(g).map(function(x){
+      return '<li><a href="'+url(x)+'"><span class="mav"><img src="'+esc(x.icon)+'" alt="" width="160" height="160" loading="lazy"></span>'+
+        '<span class="mcatch">'+esc(x.catch)+'</span><span class="mname">'+nm(x.name)+'</span></a></li>';
+    }).join(''));
+  }
 
-  put('m-facilities',(M.facilities||[]).filter(ok).map(function(x,i){
-    var ph=x.photo?'<img src="'+esc(x.photo)+'" alt="">':'<div class="ph" style="'+pal(i+1)+'"></div>';
-    return '<li class="fac">'+ph+'<p class="fac-k">'+esc(x.kind)+'</p><h3>'+esc(x.name)+kari(x)+'</h3>'+
-      '<p class="fac-m">'+esc(x.area)+'　／　協力：'+esc(x.since)+'</p><p class="fac-n">'+esc(x.note)+'</p></li>';
-  }).join(''));
-
-  put('m-students',(M.students||[]).filter(ok).map(function(x,i){
-    var ini=esc(x.name.replace(/[・.\s]/g,'').slice(0,2));
-    var av=(x.photoOK&&x.photo)?'<img class="av" src="'+esc(x.photo)+'" alt="'+esc(x.name)+'">':'<span class="av" style="'+pal(i)+'">'+ini+'</span>';
-    return '<li class="stu">'+av+'<h3>'+esc(x.name)+kari(x)+'</h3><p class="stu-u">'+esc(x.univ)+'</p>'+
-      '<p class="stu-f"><span>'+esc(x.focus)+'</span></p><p class="stu-w">'+esc(x.word)+'</p></li>';
-  }).join(''));
+  if(view==='detail'){
+    var x=M.filter(function(m){return m.id===qs.get('id')})[0]||M[0];
+    if(!x)return;
+    var gi=G[x.group];
+    tab(x.group);
+    document.title=x.name+'｜kuru.make';
+    put('m-detail',
+      '<div class="md-ph"><img src="'+esc(x.photo||x.icon)+'" alt="'+esc(x.name)+'が選んだ画像"></div>'+
+      '<div class="md-tx">'+
+        '<h2 class="md-name">'+nm(x.name)+'<span class="kari">【仮】</span></h2>'+
+        '<p class="md-catch">'+esc(x.catch)+'<small>'+esc(x.role)+'</small></p>'+
+        '<h3 class="md-title">'+esc(x.title)+'</h3>'+
+        '<div class="md-story">'+
+          '<p><b>きっかけ</b>'+esc(x.why)+'</p>'+
+          '<p><b>いま取り組んでいること</b>'+esc(x.now)+'</p>'+
+          '<p><b>これから</b>'+esc(x.next)+'</p>'+
+        '</div>'+
+        '<h3 class="md-fq">FREE<br>QUESTION</h3>'+
+        '<dl class="md-qa">'+Q.map(function(q,i){return '<dt>'+esc(q)+'</dt><dd>'+esc(x['a'+(i+1)])+'</dd>'}).join('')+'</dl>'+
+      '</div>');
+    var back='member-list.html?g='+x.group;
+    document.getElementById('m-back').href=back;
+    put('m-crumb','<a href="index.html">TOP</a><span>›</span><a href="members.html">メンバー</a><span>›</span><a href="'+back+'">'+gi.name+'</a><span>›</span><span aria-current="page">'+esc(x.name)+'</span>');
+  }
 })();

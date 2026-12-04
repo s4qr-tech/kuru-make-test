@@ -27,7 +27,7 @@
   function a(l,k,cls){var key=k.replace('.html','');return '<a href="'+k+'"'+(cls||page===key?' class="'+[cls,page===key?'is-on':''].join(' ').trim()+'"':'')+'>'+l+'</a>'}
   var html =
     '<header class="hd" id="hd">'+
-      '<a class="hd-logo" href="index.html" aria-label="kuru.make トップ"><img src="assets/mark.png" alt="" width="44" height="44"><span>kuru.make</span></a>'+
+      '<a class="hd-logo" href="index.html" aria-label="kuru.make トップ"><img class="hl-m" src="assets/mark.png?v=2" alt="" width="62" height="40"><span><img class="hl-w" src="assets/wordmark.png?v=2" alt="" width="142" height="14"></span></a>'+
       '<nav class="hd-nav" aria-label="メイン">'+nav.map(function(n){return a(n[0],n[1])}).join('')+sub.map(function(n){return a(n[0],n[1],'sub')}).join('')+'</nav>'+
       '<button class="hd-burger" id="burger" aria-label="メニュー" aria-expanded="false"><i></i><i></i></button>'+
     '</header>'+

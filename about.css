@@ -938,3 +938,106 @@ body[data-page=top] .lab,.lab{color:var(--navy)}
 #faq .acc-b p{max-width:34em}
 #faq .st{display:block;text-wrap:balance;line-height:2.2}
 #faq .st+.st{margin-top:.5em}
+
+/* ===== メンバー：入口・一覧（丸い画像）・個人ページ ===== */
+.mhead{padding:190px 20px 30px;text-align:center}
+.mhead h1{letter-spacing:.14em;color:var(--navy)}
+.mhead p{margin-top:6px;font-size:16px;letter-spacing:.3em}
+.mjump{display:flex;justify-content:center;flex-wrap:wrap;margin:10px auto 70px;padding:0 20px}
+.mjump a{min-width:190px;padding:18px 20px;text-align:center;font-size:13px;letter-spacing:.08em;color:#fff;background:var(--navy)}
+.mjump a:nth-child(2){background:#3a4a5c}.mjump a:nth-child(3){background:#5a6878}
+.mjump a:hover{opacity:.85}
+.mtabs{display:flex;justify-content:center;gap:28px;margin:10px auto 80px;padding:0 16px}
+.mtabs a{width:132px;height:132px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(255,255,255,.75);font-size:12px;letter-spacing:.04em;font-weight:700;color:var(--navy);transition:background .3s,color .3s}
+.mtabs svg{width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.mtabs a:hover{background:#fff}
+.mtabs a.is-on{background:var(--navy);color:#fff}
+.mttl{text-align:center;font-size:clamp(24px,3vw,34px);letter-spacing:.08em;padding-bottom:34px;border-bottom:1px solid var(--navy);max-width:1060px;margin:0 auto;color:var(--navy)}
+.mttl small{display:block;margin-top:8px;font:500 13px var(--lat);letter-spacing:.16em}
+.mlead{margin-top:56px;text-align:center;font-size:clamp(17px,2vw,21px);font-weight:700;line-height:1.9;letter-spacing:.05em}
+.mtext{max-width:880px;margin:36px auto 0;font-size:14px;line-height:2.3;letter-spacing:.05em}
+.mintro,.mlist{padding-top:20px}
+.mcols{max-width:1060px;margin:80px auto 0;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--navy)}
+.mcols section{display:flex;flex-direction:column;align-items:center;text-align:center;padding:40px 28px;border-left:1px solid rgba(28,42,58,.25);scroll-margin-top:90px}
+.mcols section:first-child{border-left:0}
+.micons{display:flex;justify-content:center;padding-left:18px}
+.micons img{width:72px;height:72px;border-radius:50%;margin-left:-18px;border:3px solid var(--bg)}
+.mcols h3{margin-top:22px;font-size:19px;letter-spacing:.08em}
+.mcols p{margin:16px 0 28px;font-size:13px;line-height:2.1;text-align:left}
+.mbtn{display:inline-block;margin-top:auto;min-width:190px;padding:15px 28px;text-align:center;font-size:13px;font-weight:700;letter-spacing:.12em;color:#fff;background:var(--navy);border:1px solid var(--navy);border-radius:40px}
+.mbtn:hover{opacity:.85}
+.mbtn.is-line{background:none;color:var(--navy)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.mgrid{max-width:1060px;margin:70px auto 0;display:grid;grid-template-columns:repeat(5,1fr);gap:52px 26px}
+.mgrid a{display:flex;flex-direction:column;align-items:center;text-align:center}
+.mav{display:block;width:100%;max-width:170px;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#fff}
+.mav img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.mgrid a:hover img,.mgrid a:focus-visible img{transform:scale(1.08)}
+.mcatch{margin-top:18px;font-size:12px;line-height:1.7;color:var(--mute)}
+.mname{margin-top:4px;font-size:16px;font-weight:700;letter-spacing:.08em;line-height:1.6}
+.mdetail{max-width:1060px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:42% 1fr;gap:80px;align-items:start}
+.md-ph{position:sticky;top:96px}
+.md-ph img{width:100%;aspect-ratio:1;object-fit:cover;background:#fff}
+.md-name{font-size:clamp(24px,2.6vw,32px);letter-spacing:.08em;line-height:1.5}
+.md-name .kari{font-size:12px;margin-left:8px}
+.md-catch{margin-top:8px;font-size:13px;color:var(--mute);line-height:1.8}
+.md-catch small{display:block;font-size:12px}
+.md-title{margin-top:48px;font-size:clamp(19px,2.2vw,25px);line-height:1.7;letter-spacing:.05em;color:var(--navy);text-wrap:balance}
+.md-story p{margin-top:30px;font-size:14px;line-height:2.4;letter-spacing:.04em}
+.md-story b{display:block;font-size:13px;color:var(--navy);margin-bottom:4px}
+.md-fq{margin-top:80px;padding-bottom:18px;border-bottom:2px solid var(--navy);font:700 clamp(30px,3.6vw,44px)/1.1 var(--en);letter-spacing:.1em;color:var(--navy)}
+.md-qa dt{margin-top:30px;font-size:14px;font-weight:700;line-height:1.9}
+.md-qa dd{margin:8px 0 0;font-size:14px;line-height:2.1}
+.mnav{display:flex;justify-content:center;flex-wrap:wrap;gap:20px;margin:100px 20px 40px}
+.mcrumb{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:0 20px 60px;font-size:11px;color:var(--mute)}
+.mcrumb a{text-decoration:underline}
+@media (max-width:900px){
+  .mhead{padding:120px 20px 24px}
+  .mjump{margin-bottom:40px}.mjump a{min-width:0;flex:1;padding:14px 4px;font-size:11px}
+  .mtabs{gap:12px;margin-bottom:50px}.mtabs a{width:104px;height:104px;font-size:10px;gap:6px}.mtabs svg{width:32px;height:32px}
+  .mintro .mttl,.mlist .mttl{padding-bottom:24px}
+  .mlead{margin-top:36px}.mtext{margin-top:24px}
+  .mcols{grid-template-columns:1fr;margin-top:50px}
+  .mcols section{border-left:0;border-bottom:1px solid rgba(28,42,58,.25);padding:36px 6px}
+  .mgrid{grid-template-columns:repeat(2,1fr);gap:36px 18px;margin-top:44px}
+  .mdetail{grid-template-columns:1fr;gap:32px}
+  .md-ph{position:static;max-width:320px;width:100%;margin:0 auto}
+  .mnav{margin-top:70px}
+}
+
+/* ===== メンバー：明るい配色（見出しは黒／四季の移り変わり：現役=春先の紅梅／卒業=夏の青／顧問=秋の柿）。白文字が読める濃さを保つ ===== */
+body[data-page=members]{--navy:#111;--c-cur:#b4537a;--c-gra:#1d7797;--c-adv:#a9551f}
+body[data-page=members] .mjump a:nth-child(1){background:var(--c-cur)}
+body[data-page=members] .mjump a:nth-child(2){background:var(--c-gra)}
+body[data-page=members] .mjump a:nth-child(3){background:var(--c-adv)}
+body[data-page=members] .mtabs a[data-g=current]{color:var(--c-cur)}
+body[data-page=members] .mtabs a[data-g=graduate]{color:var(--c-gra)}
+body[data-page=members] .mtabs a[data-g=advisor]{color:var(--c-adv)}
+body[data-page=members] .mtabs a[data-g=current].is-on{background:var(--c-cur);color:#fff}
+body[data-page=members] .mtabs a[data-g=graduate].is-on{background:var(--c-gra);color:#fff}
+body[data-page=members] .mtabs a[data-g=advisor].is-on{background:var(--c-adv);color:#fff}
+.mcols section#graduate{--navy:var(--c-gra)}
+.mcols section#advisor{--navy:var(--c-adv)}
+.mcols section{border-top:4px solid var(--navy);margin-top:-1px}
+.mcols section#current{--navy:var(--c-cur)}
+
+/* ===== 採用ロゴ（2026-12）：ヘッダーはマーク＋ロゴ文字 ===== */
+.hd-logo img.hl-m,.hd.scrolled .hd-logo img.hl-m{width:auto;height:40px}
+.hd-logo img.hl-w{width:auto;height:14px;display:block}
+.hd.scrolled .hd-logo img.hl-m{height:28px}
+@media (max-width:900px){.hd-logo img.hl-m{height:32px}.hd-logo img.hl-w{height:12px}.hd.scrolled .hd-logo img.hl-m{height:26px}}
+.sym img{width:240px;height:auto}
+@media (max-width:900px){.sym img{width:220px}}
+/* TOPは背景が灰色寄りでロゴが沈むため、TOPだけ彩度を上げ、文字を少し濃くする */
+body[data-page=top] .hd-logo img.hl-m{filter:saturate(1.6) contrast(1.12)}
+body[data-page=top] .hd-logo img.hl-w{filter:brightness(.55)}
+
+/* 和紙の背景を、ほんの少しだけ白寄りに（2026-12） */
+:root{--bg:#edece8;--paper:#edece8}
+body[data-page=top] .top{background:
+  linear-gradient(rgba(255,255,253,.14),rgba(255,255,253,.14)),
+  radial-gradient(ellipse 64% 54% at 50% 46%,rgba(255,255,252,.32),transparent 78%),
+  repeating-linear-gradient(90deg,rgba(100,90,76,.15) 0 1px,transparent 1px 168px),
+  repeating-linear-gradient(0deg,rgba(100,90,76,.13) 0 1px,transparent 1px 224px),
+  url("assets/unryu.jpg?v=7") 0 0/1100px 1100px,
+  #d9d8d4}
