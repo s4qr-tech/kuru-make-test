@@ -1006,7 +1006,7 @@ body[data-page=top] .lab,.lab{color:var(--navy)}
 }
 
 /* ===== メンバー：明るい配色（見出しは黒／四季の移り変わり：現役=春先の紅梅／卒業=夏の青／顧問=秋の柿）。白文字が読める濃さを保つ ===== */
-body[data-page=members]{--navy:#111;--c-cur:#b4537a;--c-gra:#1d7797;--c-adv:#a9551f}
+body[data-page=members]{--navy:#111;--c-cur:#cc618f;--c-gra:#2790b8;--c-adv:#c96a28}
 body[data-page=members] .mjump a:nth-child(1){background:var(--c-cur)}
 body[data-page=members] .mjump a:nth-child(2){background:var(--c-gra)}
 body[data-page=members] .mjump a:nth-child(3){background:var(--c-adv)}
@@ -1041,3 +1041,25 @@ body[data-page=top] .top{background:
   repeating-linear-gradient(0deg,rgba(100,90,76,.13) 0 1px,transparent 1px 224px),
   url("assets/unryu.jpg?v=7") 0 0/1100px 1100px,
   #d9d8d4}
+body[data-page=members] .mjump a,body[data-page=members] .mcols .mbtn{font-weight:700;color:#fff}
+/* スマホ：11px未満の小さな文字を読める大きさに */
+@media (max-width:900px){
+  body[data-page=top] .kinds li{font-size:11.5px}
+  body[data-page=research] .pc-t,body[data-page=research] small{font-size:11.5px}
+  body[data-page=members] .mtabs a{font-size:11.5px}
+}
+/* NEWSの協力施設：カードにせず、罫線で区切る */
+body[data-page=news] .fac{background:none;box-shadow:none;border:0;border-top:1px solid var(--ink);border-radius:0;padding:24px 4px 8px}
+
+/* NEWSの施設カード（全施設が同じ大きさ・同じ項目） */
+.fxs{max-width:1060px;margin:50px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
+.fx{display:flex;flex-direction:column;background:rgba(255,255,255,.7);border:1px solid rgba(17,17,17,.16);border-radius:10px;overflow:hidden}
+.fx img,.fx-no{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.fx-no{display:flex;align-items:center;justify-content:center;background:#dedcd6;font-size:12px;color:var(--mute)}
+.fx-b{padding:20px 20px 18px}
+.fx h3{font-size:16px;line-height:1.7;letter-spacing:.04em;min-height:3.4em;text-wrap:balance}
+.fx dl{margin-top:10px}
+.fx dl div{display:grid;grid-template-columns:76px 1fr;gap:10px;padding:8px 0;border-top:1px solid rgba(17,17,17,.12)}
+.fx dt{font-size:11.5px;color:var(--mute);padding-top:2px}
+.fx dd{margin:0;font-size:13px;line-height:1.8}
+@media (max-width:900px){.fxs{grid-template-columns:1fr;gap:18px}.fx h3{min-height:0}}

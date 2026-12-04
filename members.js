@@ -18,10 +18,6 @@
     [].forEach.call(document.querySelectorAll('[data-peek]'),function(el){
       el.innerHTML=of(el.getAttribute('data-peek')).slice(0,3).map(function(x){return '<img src="'+esc(x.icon)+'" alt="">'}).join('');
     });
-    var F=[['特別養護老人ホーム','A施設【仮・施設名】','【仮】◯◯市　／　協力：2025年度〜','ロビーで作品展を開催してくださっています。【仮】'],
-           ['グループホーム','B施設【仮・施設名】','【仮】◯◯市　／　協力：2026年〜','七夕飾りを、利用者さんと一緒につくりました。【仮】'],
-           ['デイサービス','大阪のデイサービス施設【仮・施設名】','大阪府　／　協力：2026年〜','ハロウィンイベントを一緒に開催しました。【仮】']];
-    put('m-facilities',F.map(function(f){return '<li class="fac"><p class="fac-k">'+f[0]+'</p><h3>'+f[1]+'</h3><p class="fac-m">'+f[2]+'</p><p class="fac-n">'+f[3]+'</p></li>'}).join(''));
   }
 
   if(view==='list'){
