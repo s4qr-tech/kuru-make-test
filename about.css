@@ -1063,3 +1063,77 @@ body[data-page=news] .fac{background:none;box-shadow:none;border:0;border-top:1p
 .fx dt{font-size:11.5px;color:var(--mute);padding-top:2px}
 .fx dd{margin:0;font-size:13px;line-height:1.8}
 @media (max-width:900px){.fxs{grid-template-columns:1fr;gap:18px}.fx h3{min-height:0}}
+
+/* HISTORY：行事ごとの開催施設 */
+.yv{display:flex;gap:16px;align-items:center;margin-top:14px}
+.yv img{width:150px;height:100px;object-fit:cover;flex:none}
+.ytl .yv p{margin:0;font-size:12.5px;line-height:1.9}
+.yv b{display:block;font-size:11.5px;color:var(--mute);letter-spacing:.08em}
+/* SUPPORT：関わり方の入口／団体情報の見出し */
+.ways{max-width:1000px;margin:50px auto 0;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}
+.ways a{display:block;padding:24px 8px;text-align:center;border-bottom:1px solid var(--ink)}
+.ways a:hover,.ways a:focus-visible{background:rgba(255,255,255,.7)}
+.ways b{display:block;font-size:17px;letter-spacing:.08em}
+.ways span{display:block;margin-top:6px;font-size:12px;color:var(--mute)}
+.ways b::after{content:" →"}
+.org-h{margin:90px auto 0;text-align:center;font-size:16px;letter-spacing:.12em}
+/* 会員一覧：全員同じ大きさ */
+.supl{max-width:1000px;margin:50px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 36px}
+.supl li{border-top:1px solid var(--ink);padding:20px 4px 28px}
+.supl h3{font-size:15px;line-height:1.7;letter-spacing:.04em}
+.supl p{margin-top:4px;font-size:12px;line-height:1.8;color:var(--mute)}
+@media (max-width:900px){.ways,.supl{grid-template-columns:1fr}.yv{flex-direction:column;align-items:flex-start;gap:10px}.yv img{width:100%;height:auto;aspect-ratio:3/2}}
+/* 狭いスマホでも「SUPPORT・CONTACT」が収まるように */
+.drawer a{font-size:clamp(28px,9.4vw,44px)}
+
+/* ===== お問い合わせ：封筒と便箋 ===== */
+.post{margin-top:110px;padding:80px 20px 90px;background:#d9c7a6;scroll-margin-top:0;position:relative}
+.post:before,.post:after{content:"";position:absolute;left:0;right:0;height:10px;background:repeating-linear-gradient(135deg,#bd5f4c 0 18px,#f6f0e2 18px 30px,#4f6f8f 30px 48px,#f6f0e2 48px 60px)}
+.post:before{top:0}.post:after{bottom:0}
+.post-head{text-align:center}
+.post-head p{margin-top:22px;font-size:14px;line-height:2.2}
+.letter{max-width:720px;margin:40px auto 0;padding:56px 60px 50px;background:#fdfbf5;box-shadow:0 24px 50px -30px rgba(70,50,20,.55)}
+.lt-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.lt-to{font-size:19px;font-weight:700;letter-spacing:.12em;padding-top:26px}
+.lt-stamp{flex:none;width:78px;height:92px;display:flex;align-items:center;justify-content:center;background:#fff;border:3px dotted #c9b48d;padding:8px;transform:rotate(3deg)}
+.lt-stamp img{width:100%;height:auto}
+.letter label{display:block;font-size:13px;letter-spacing:.06em}
+.lt-row,.lt-body{margin-top:32px}
+.letter input[type=text],.letter input[type=email],.letter select,.letter textarea{display:block;width:100%;margin-top:6px;background:transparent;border:0;border-bottom:1px solid #b9a98a;border-radius:0;font:inherit;font-size:16px;color:var(--ink);padding:10px 2px}
+.letter textarea{height:248px;line-height:40px;padding:0 4px;resize:vertical;border-bottom:0;background:repeating-linear-gradient(transparent 0 39px,#d8cbb0 39px 40px);background-attachment:local}
+.lt-more{margin-top:36px;border-top:1px dashed #b9a98a;border-bottom:1px dashed #b9a98a}
+.lt-more summary{cursor:pointer;padding:16px 2px;font-size:13px;letter-spacing:.06em}
+.lt-more .fsec{margin:0;padding:0 0 24px;border:0}
+.lt-more .lt-row{margin-top:18px}
+.lt-q{margin-top:22px;font-size:13px}
+.letter .chk label{display:inline-block;margin:10px 18px 0 0}
+.letter .priv{margin-top:36px;font-size:12px;line-height:2}
+.letter .agree{margin-top:18px}
+.letter button{display:block;margin:36px auto 0;padding:16px 56px;border:0;border-radius:99px;background:#a8452f;color:#fff;font:700 14px var(--ja);letter-spacing:.12em;cursor:pointer}
+.letter .fn{margin-top:16px;text-align:center;font-size:12px;color:var(--mute)}
+.org{padding-top:10px;padding-bottom:40px}
+/* ===== 会員一覧 ===== */
+.sup-link{display:block;max-width:1000px;margin:70px auto 0;padding:28px 8px;text-align:center;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.sup-link b{display:block;font-size:17px;letter-spacing:.06em}
+.sup-link span{display:block;margin-top:8px;font-size:12.5px;color:var(--mute)}
+.sup-orgs{max-width:1000px;margin:50px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 28px}
+.sup-orgs li{text-align:center}
+.sup-logo{background:#fff;border:1px solid rgba(17,17,17,.14);aspect-ratio:2/1;display:flex;align-items:center;justify-content:center}
+.sup-logo img{width:100%;height:100%;object-fit:contain}
+.sup-orgs h3{margin-top:16px;font-size:15px;line-height:1.7}
+.sup-orgs p{font-size:12px;line-height:1.9;color:var(--mute)}
+.sup-orgs a{display:inline-block;margin-top:8px;padding:6px 2px;font-size:12.5px;border-bottom:1px solid var(--ink)}
+@media (max-width:900px){
+  .post{margin-top:70px;padding:60px 12px 64px}
+  .letter{padding:34px 20px 36px}
+  .lt-to{font-size:16px;padding-top:20px}.lt-stamp{width:62px;height:74px}
+  .sup-orgs{grid-template-columns:1fr}
+  }
+/* 会員の総数 */
+.sup-sum{max-width:720px;margin:50px auto 24px;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.sup-sum div{padding:28px 8px;text-align:center}
+.sup-sum div+div{border-left:1px solid rgba(17,17,17,.2)}
+.sup-sum dt{font-size:13px;letter-spacing:.08em;color:var(--mute)}
+.sup-sum dd{margin:8px 0 0;font-size:14px}
+.sup-sum b{font:700 52px/1.1 var(--en);margin-right:4px}
+@media (max-width:900px){.sup-sum b{font-size:40px}}

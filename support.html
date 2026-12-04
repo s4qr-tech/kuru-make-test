@@ -24,17 +24,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Noto+Sans+JP:wght@400;500;700&family=Barlow:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="about.css?v=102">
+<link rel="stylesheet" href="about.css?v=106">
 </head>
 <body data-page="support">
 
-<section class="page-head"><h1>SUPPORT</h1><p><span class="nb">手を動かす時間を、</span><br><span class="nb">いっしょに続けませんか。</span></p></section>
+<section class="page-head"><h1>SUPPORT</h1><p><span class="nb">応援する・お問い合わせ。</span><br><span class="nb">手を動かす時間を、</span><span class="nb">いっしょに続けませんか。</span></p></section>
 <nav class="toc toc2" aria-label="ページ内の目次"><a href="#support"><b>01</b>SUPPORT<small>応援する</small></a><a href="#contact"><b>02</b>CONTACT<small>お問い合わせ・お申し込み</small></a></nav>
 <div class="strip" aria-hidden="true">
   <div class="ph" style="--a:#a9d6c9;--b:#f2d9a0"></div><div class="ph" style="--a:#f4b8b0;--b:#f7dfa8"></div><div class="ph" style="--a:#b9c8ea;--b:#e6c5dc"></div><div class="ph" style="--a:#d8e6a8;--b:#a9d6c9"></div><div class="ph" style="--a:#f7dfa8;--b:#f4b8b0"></div>
 </div>
 <section class="wrap" id="support" style="padding-top:110px">
   <h2 class="lab">WAYS TO SUPPORT<small class="jp">応援する方法</small></h2>
+  <ul class="ways">
+    <li><a href="support.html?t=facility#contact"><b>施設の方</b><span>受け入れ・訪問のご依頼</span></a></li>
+    <li><a href="support.html?t=student#contact"><b>学生の方</b><span>活動への参加</span></a></li>
+    <li><a href="support.html?t=support#contact"><b>ご支援の方</b><span>会員・寄付・物品のご提供</span></a></li>
+  </ul>
   <p class="lead" style="margin-top:50px"><span class="nb">活動は、</span><span class="nb">賛助会員の会費と寄付に</span><span class="nb">支えられています。</span><span class="nb">ご自身に合った関わり方を</span><span class="nb">お選びください。</span><br><span class="nb">※ 金額・条件は</span><span class="nb">【仮】</span><span class="nb">です。</span><span class="nb">決まり次第お知らせします。</span></p>
   <div class="callout" style="margin-top:40px"><b><span class="nb">会員の種類</span></b><br><span class="nb">・会員は、</span><b><span class="nb">正会員（会費なし）</span></b><br><span class="nb">・</span><b><span class="nb">賛助会員（会費制）</span></b><br><br><span class="nb">どの会員にも<b>議決権はありません</b>。</span><span class="nb">そのかわり、</span><span class="nb">会員のみなさんが</span><span class="nb">参加できる話し合いの場を設け、</span><span class="nb">活動の大切なことは、</span><span class="nb">みんなで話し合っていきます。</span><span class="nb">【仮・詳細は確定後にご案内】</span></div>
   <ul class="efx" style="grid-template-columns:repeat(3,1fr);max-width:1100px">
@@ -50,9 +55,52 @@
     <li><button class="acc-h" aria-expanded="false">ボランティア・学生の参加<i></i></button><div class="acc-b"><div><p><span class="nb">学年や大学を問わず参加できます。</span><span class="nb">はじめての方は、</span><span class="nb">見学からどうぞ。</span><span class="nb">【仮】</span></p></div></div></li>
     <li><button class="acc-h" aria-expanded="false">施設の方・活動のご依頼<i></i></button><div class="acc-b"><div><p><span class="nb">高齢者施設・地域の団体からの訪問のご依頼を</span><span class="nb">お待ちしています。</span><span class="nb">お問い合わせフォームからご連絡ください。</span></p></div></div></li>
   </ul>
+  <a class="sup-link" href="supporters.html"><b>会員の数と、賛助会員のみなさま →</b><span>会員の総数と、掲載をご希望の企業・団体（施設）を紹介します</span></a>
 </section>
-<section class="wrap msec" id="contact">
-  <h2 class="lab">CONTACT</h2><p class="note">お問い合わせ・お申し込み（施設の方・学生の方・会員／寄付）</p>
+<section class="post" id="contact" aria-labelledby="post-h">
+  <div class="post-head">
+    <h2 class="lab" id="post-h">CONTACT<small class="jp">お手紙でお問い合わせ</small></h2>
+    <p><span class="nb">むずかしい記入はありません。</span><span class="nb">短いお手紙を書くように、</span><span class="nb">お送りください。</span></p>
+  </div>
+  <form class="letter" onsubmit="event.preventDefault();this.querySelector('.fn').textContent='（試作のため送信されません）'">
+    <div class="lt-top"><p class="lt-to">kuru.make 御中</p><span class="lt-stamp" aria-hidden="true"><img src="assets/mark.png?v=2" alt=""></span></div>
+
+    <label class="lt-row">ご用件
+      <select id="kind"><option value="facility">施設の方（受け入れ・訪問のご依頼）</option><option value="student">学生の方（活動への参加）</option><option value="support">会員・寄付・物品のご提供</option><option value="other">取材・その他</option></select></label>
+    <label class="lt-body">お手紙の内容（ひとことでも大丈夫です）
+      <textarea required placeholder="はじめまして。"></textarea></label>
+    <label class="lt-row">お名前<input type="text" autocomplete="name" required></label>
+    <label class="lt-row">お返事先（メールアドレス）<input type="email" autocomplete="email" required></label>
+
+    <details class="lt-more">
+      <summary>くわしく書き添える（任意）</summary>
+      <div class="fsec" data-k="facility">
+        <label class="lt-row">施設名<input type="text"></label>
+        <label class="lt-row">施設の種別<select><option>特別養護老人ホーム</option><option>介護老人保健施設</option><option>デイサービス</option><option>有料老人ホーム</option><option>その他</option></select></label>
+        <label class="lt-row">所在地（市区町村）<input type="text"></label>
+        <label class="lt-row">参加予定人数（目安）<input type="text" inputmode="numeric"></label>
+        <p class="lt-q">ご希望の時間帯</p><div class="chk"><label><input type="checkbox">平日午前</label><label><input type="checkbox">平日午後</label><label><input type="checkbox">土日</label></div>
+      </div>
+      <div class="fsec" data-k="student">
+        <label class="lt-row">大学・学部<input type="text"></label>
+        <label class="lt-row">学年<select><option>1年</option><option>2年</option><option>3年</option><option>4年</option><option>大学院</option><option>その他</option></select></label>
+        <p class="lt-q">関わりたいこと</p><div class="chk"><label><input type="checkbox">施設訪問</label><label><input type="checkbox">企画・準備</label><label><input type="checkbox">デザイン・制作</label><label><input type="checkbox">研究・記録</label><label><input type="checkbox">広報</label></div>
+        <p class="lt-q">仲間ページへの掲載</p><div class="chk"><label><input type="radio" name="disp"> イニシャルで掲載</label><label><input type="radio" name="disp"> お名前で掲載</label><label><input type="radio" name="disp" checked> 掲載しない</label></div>
+      </div>
+      <div class="fsec" data-k="support">
+        <p class="lt-q">掲載のご希望（企業・団体の方）</p><div class="chk"><label><input type="checkbox">名称・ロゴ・サイトへのリンクを掲載してほしい</label></div>
+      </div>
+      <div class="fsec" data-k="other"><p class="lt-q">ご用件は、お手紙の内容にお書きください。</p></div>
+    </details>
+
+    <div class="priv"><b>個人情報の取り扱いについて</b><br>ご記入いただいた個人情報は、本活動に関するご連絡および日程調整の目的にのみ利用し、ご本人の同意なく第三者に提供することはありません。（文面は仮置きです。正式な方針は、決まり次第差し替えます。）</div>
+    <label class="agree"><input type="checkbox" required> 上記の個人情報の取り扱いに同意します</label>
+    <button type="submit">この手紙を送る</button>
+    <p class="fn">送信先は未接続（見た目のみ）</p>
+  </form>
+</section>
+<section class="wrap org">
+  <h3 class="org-h">団体情報</h3>
   <div class="info">
     <dl>
       <dt>団体名</dt><dd>kuru.make【仮・正式名称は要確認】</dd>
@@ -63,46 +111,11 @@
     </dl>
   </div>
   <div class="map" role="img" aria-label="地図（仮）">MAP（地図は後日設置）</div>
-  <form class="form" onsubmit="event.preventDefault();this.querySelector('.fn').textContent='（試作のため送信されません）'">
-    <label>お問い合わせの種類
-      <select id="kind"><option value="facility">施設の方（受け入れ・訪問のご依頼）</option><option value="student">学生の方（活動への参加）</option><option value="support">会員・寄付・物品のご提供</option><option value="other">取材・その他</option></select></label>
-
-    <div class="fsec" data-k="facility">
-      <h3>施設情報</h3>
-      <label>施設名（必須）<input type="text" required></label>
-      <label>施設の種別<select><option>特別養護老人ホーム</option><option>介護老人保健施設</option><option>デイサービス</option><option>有料老人ホーム</option><option>その他</option></select></label>
-      <label>所在地（市区町村）<input type="text"></label>
-      <label>ご担当者名（必須）<input type="text" required></label>
-      <label>参加予定人数（目安）<input type="text" inputmode="numeric"></label>
-      <label>ご希望の時間帯</label>
-      <div class="chk"><label><input type="checkbox">平日午前</label><label><input type="checkbox">平日午後</label><label><input type="checkbox">土日</label></div>
-    </div>
-
-    <div class="fsec" data-k="student">
-      <h3>ご本人情報</h3>
-      <div class="row2"><label>お名前（必須）<input type="text" required></label><label>ふりがな<input type="text"></label></div>
-      <div class="row2"><label>大学・学部（必須）<input type="text" required></label>
-        <label>学年<select><option>1年</option><option>2年</option><option>3年</option><option>4年</option><option>大学院</option><option>その他</option></select></label></div>
-      <label>関わり方（複数選択可）</label>
-      <div class="chk"><label><input type="checkbox">施設訪問</label><label><input type="checkbox">企画・準備</label><label><input type="checkbox">デザイン・制作</label><label><input type="checkbox">研究・記録</label><label><input type="checkbox">広報</label></div>
-      <label>志望理由・自己紹介<textarea></textarea></label>
-      <label>仲間ページへの掲載（任意）</label>
-      <div class="chk"><label><input type="radio" name="disp"> イニシャルで掲載</label><label><input type="radio" name="disp"> お名前で掲載</label><label><input type="radio" name="disp" checked> 掲載しない</label><label><input type="checkbox"> アイコン写真も掲載を希望する</label></div>
-    </div>
-
-    <label>お名前<input type="text" autocomplete="name"></label>
-    <label>メールアドレス<input type="email" autocomplete="email"></label>
-    <label>お問い合わせ内容・ご質問<textarea></textarea></label>
-    <div class="priv"><b>個人情報の取り扱いについて</b><br>ご記入いただいた個人情報は、本活動に関するご連絡および日程調整の目的にのみ利用し、ご本人の同意なく第三者に提供することはありません。（文面は仮置きです。正式な方針は、決まり次第差し替えます。）</div>
-    <label class="agree"><input type="checkbox"> 上記の個人情報の取り扱いに同意します</label>
-    <button type="submit">SEND</button>
-    <p class="fn">送信先は未接続（見た目のみ）</p>
-  </form>
 </section>
 <script>
 (function(){var k=document.getElementById("kind");function f(){[].forEach.call(document.querySelectorAll(".fsec"),function(e){e.classList.toggle("on",e.getAttribute("data-k")===k.value)})}
 var q=new URLSearchParams(location.search).get("t");if(q&&[].some.call(k.options,function(o){return o.value===q}))k.value=q;k.addEventListener("change",f);f();})();
 </script>
-<script src="site.js?v=16"></script>
+<script src="site.js?v=17"></script>
 </body>
 </html>

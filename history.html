@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Noto+Sans+JP:wght@400;500;700&family=Barlow:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="about.css?v=102">
+<link rel="stylesheet" href="about.css?v=106">
 </head>
 <body data-page="history">
 
@@ -37,10 +37,11 @@
     <li data-s="spring">春 4〜6月</li><li data-s="summer">夏休み 7〜9月</li><li data-s="autumn">秋 10〜11月</li><li data-s="winter">冬 12〜1月</li><li data-s="plum">春休み 2〜3月</li>
   </ul>
   <ol class="ytl" id="ytl" aria-live="polite"></ol>
-  <p class="lead" style="margin-top:70px;font-size:12px;color:var(--mute)">※ 内容・日付・施設名は仮置きです。年度が進むたびに、下の HISTORY データへ1年度ぶんを足すと、ボタンが増えます。</p>
+  <p class="lead" style="margin-top:70px;font-size:12px;color:var(--mute)">※ 内容・日付・施設名は仮置き、写真はイメージです。年度が進むたびに、下の HISTORY データへ1年度ぶんを足すと、ボタンが増えます。</p>
 </section>
 
-<script src="site.js?v=16"></script>
+<script src="site.js?v=17"></script>
+<script src="facilities-data.js?v=3"></script>
 <script>
 // ▼ 沿革データ：年度ごとに、新しい出来事を上に足していく。年度が増えるとボタンも自動で増えます。
 //   ym: 年月 ／ tag: 区分 ／ t: タイトル ／ x: 説明（年度は4月はじまり）
@@ -49,19 +50,19 @@ var HISTORY = {
     sum: '活動のはじまり。協力施設での試行を重ね、研究のかたちを探った年度。【仮】',
     items: [
       {ym:'2026.03', tag:'研究', t:'和アートセラピーの研究が論文に掲載', x:'『順天堂グローバル教養論集』第十一巻に、「和アートセラピーの気分変容効果に関する研究」が掲載されました。'},
-      {ym:'2025.10', tag:'訪問', t:'協力施設での試行【仮】', x:'協力施設で、和紙のちぎり絵を試行的に実施。参加者の反応を記録しました。'},
+      {ym:'2025.10', tag:'訪問', place:'A', t:'協力施設での試行【仮】', x:'協力施設で、和紙のちぎり絵を試行的に実施。参加者の反応を記録しました。'},
       {ym:'2025.04', tag:'発足', t:'活動開始【仮】', x:'和アートセラピーの活動をスタート。学生メンバーで、題材と進め方を相談しました。'}
     ]
   },
   2026: {
     sum: '活動と研究を広げる年度。【仮】',
     items: [
-      {ym:'2026.10', tag:'展示', t:'学園祭展示・ハロウィンイベント【仮】', x:'活動紹介パネルと来場者向けのちぎり絵体験。大阪のデイサービス施設では、ハロウィンのコラージュを一緒につくりました。'},
-      {ym:'2026.09', tag:'展示', t:'敬老の日 作品展【仮】', x:'施設のみなさんの作品を、A施設のロビーで展示しました。'},
+      {ym:'2026.10', tag:'展示', place:'OSK', t:'学園祭展示・ハロウィンイベント【仮】', x:'活動紹介パネルと来場者向けのちぎり絵体験。大阪のデイサービス施設では、ハロウィンのコラージュを一緒につくりました。'},
+      {ym:'2026.09', tag:'展示', place:'A', t:'敬老の日 作品展【仮】', x:'施設のみなさんの作品を、A施設のロビーで展示しました。'},
       {ym:'2026.08', tag:'研究', t:'夏合宿【仮】', x:'研究計画の見直しと、秋の題材の試作。'},
-      {ym:'2026.07', tag:'訪問', t:'七夕飾りづくり【仮】', x:'B施設で、ちぎった和紙の短冊と天の川をみんなで制作。'},
+      {ym:'2026.07', tag:'訪問', place:'B', t:'七夕飾りづくり【仮】', x:'B施設で、ちぎった和紙の短冊と天の川をみんなで制作。'},
       {ym:'2026.06', tag:'交流', t:'ロールプレイ・振り返り会【仮】', x:'声かけのロールプレイと振り返り会。メンバー交流会もあわせて実施。'},
-      {ym:'2026.05', tag:'訪問', t:'今年度はじめての訪問（こいのぼりの貼り絵）【仮】', x:'A施設で、和紙を貼りあわせて「こいのぼり」を制作。'},
+      {ym:'2026.05', tag:'訪問', place:'A', t:'今年度はじめての訪問（こいのぼりの貼り絵）【仮】', x:'A施設で、和紙を貼りあわせて「こいのぼり」を制作。'},
       {ym:'2026.04', tag:'新歓', t:'説明会【仮】', x:'新しい仲間向けの説明会。和紙ちぎりの体験コーナーも。'}
     ]
   },
@@ -73,6 +74,12 @@ var HISTORY = {
   }
 };
 
+// 開催施設（施設名・区分・都道府県・写真）は facilities-data.js から表示
+function venue(k){
+  var p=(window.KM_PLACES||{})[k]; if(!p)return '';
+  return '<div class="yv">'+(p.photo?'<img src="'+p.photo+'" alt="'+p.alt+'（イメージ）" loading="lazy" width="150" height="100">':'')+
+    '<p><b>開催施設</b>'+p.name+'<br>'+p.type+'｜'+p.pref+'</p></div>';
+}
 function period(m){ return m>=4&&m<=6?'spring':m>=7&&m<=9?'summer':m>=10&&m<=11?'autumn':(m===12||m===1)?'winter':'plum'; }
 var years=Object.keys(HISTORY).sort(), btns=document.getElementById('ybtns'), tl=document.getElementById('ytl'), sum=document.getElementById('ysum');
 btns.innerHTML=years.map(function(y){return '<button role="tab" data-y="'+y+'"><b>'+y+'</b><small>年度</small></button>'}).join('');
@@ -81,7 +88,7 @@ function show(y){
   var d=HISTORY[y];sum.textContent=y+'年度｜'+d.sum;
   tl.innerHTML=d.items.map(function(it){
     var m=+it.ym.split('.')[1],s=period(m);
-    return '<li data-s="'+s+'"><span class="ytl-d">'+it.ym+'</span><div><span class="ytl-t">'+it.tag+'</span><strong>'+it.t+'</strong><p>'+it.x+'</p></div></li>';
+    return '<li data-s="'+s+'"><span class="ytl-d">'+it.ym+'</span><div><span class="ytl-t">'+it.tag+'</span><strong>'+it.t+'</strong><p>'+it.x+'</p>'+venue(it.place)+'</div></li>';
   }).join('');
 }
 btns.addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(b.getAttribute('data-y'))});
