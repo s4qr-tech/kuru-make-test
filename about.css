@@ -1137,3 +1137,18 @@ body[data-page=news] .fac{background:none;box-shadow:none;border:0;border-top:1p
 .sup-sum dd{margin:8px 0 0;font-size:14px}
 .sup-sum b{font:700 52px/1.1 var(--en);margin-right:4px}
 @media (max-width:900px){.sup-sum b{font-size:40px}}
+
+/* ===== PAPERS：年度・論文ごとの横スライド（カードの中身は一覧のまま） ===== */
+#papers .pidx a.is-on{border-bottom:3px solid #63b8a5;background:rgba(255,255,255,.6);padding-left:12px}
+.ps-nav{display:flex;align-items:center;justify-content:center;gap:22px;margin:30px auto 0}
+.ps-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);background:none;color:var(--ink);font-size:17px;cursor:pointer}
+.ps-nav button:disabled{opacity:.25;cursor:default}
+.ps-count{min-width:52px;text-align:center;font:700 14px var(--en);letter-spacing:.1em}
+.ps-view{max-width:1000px;margin:22px auto 0}
+.ps-track{position:relative;display:flex;align-items:flex-start;gap:20px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;transition:height .4s}
+.ps-track::-webkit-scrollbar{display:none}
+#papers .ps-track>.pcard{flex:0 0 calc(100% - 48px);min-width:0;margin:0;scroll-snap-align:start;box-shadow:none;transition:opacity .4s}
+#papers .ps-track>.pcard:last-child{scroll-snap-align:end}
+#papers .ps-track>.pcard.is-side{opacity:.45;cursor:pointer}
+@media (max-width:900px){#papers .ps-track>.pcard{flex-basis:calc(100% - 26px)}.ps-track{gap:12px}}
+@media (prefers-reduced-motion:reduce){.ps-track{transition:none}}
