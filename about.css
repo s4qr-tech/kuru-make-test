@@ -1152,3 +1152,28 @@ body[data-page=news] .fac{background:none;box-shadow:none;border:0;border-top:1p
 #papers .ps-track>.pcard.is-side{opacity:.45;cursor:pointer}
 @media (max-width:900px){#papers .ps-track>.pcard{flex-basis:calc(100% - 26px)}.ps-track{gap:12px}}
 @media (prefers-reduced-motion:reduce){.ps-track{transition:none}}
+/* PAPERSの見出し2枚：すき間をあけて同じ形に（くっついて重なって見えないように） */
+#papers .pidx{gap:0 20px;border-top:0}
+#papers .pidx li{display:flex}
+#papers .pidx a,#papers .pidx li a:hover,#papers .pidx a.is-on{flex:1;padding:18px 18px 20px;border:0;border-top:1px solid var(--ink);border-bottom:3px solid transparent}
+#papers .pidx a.is-on{border-bottom-color:#63b8a5;background:rgba(255,255,255,.7)}
+#papers .pidx a:not(.is-on){border-bottom-color:rgba(17,17,17,.2)}
+/* PC幅では、となりのカードをのぞかせない（年度の文字が欠けて重なって見えるため） */
+@media (min-width:901px){#papers .ps-track>.pcard{flex-basis:100%}.ps-track{gap:40px}}
+
+/* ===== メンバーの表（一覧）：開いてすぐ、区分・説明・丸アイコンが見えるように間をつめる ===== */
+body[data-view=list] .mhead{padding:128px 20px 16px}
+body[data-view=list] .mtabs{margin-bottom:28px}
+body[data-view=list] .mlist{padding-top:0}
+body[data-view=list] .mlist .mttl{font-size:22px;padding-bottom:14px}
+body[data-view=list] .mlist .mlead{margin-top:20px}
+body[data-view=list] .mlist .mtext{margin-top:8px;text-align:center;line-height:2}
+body[data-view=list] .mlist .mgrid{margin-top:32px}
+@media (max-width:900px){
+  body[data-view=list] .mhead{padding:88px 20px 10px}
+  body[data-view=list] .mtabs{margin-bottom:24px}
+  body[data-view=list] .mlist .mlead{font-size:15px;margin-top:16px;text-wrap:balance}
+  body[data-view=list] .mlist .mtext{text-align:left;font-size:13px}
+  body[data-view=list] .mlist .mgrid{margin-top:24px}
+}
+@media (min-width:901px){body[data-view=list] .mlist .mtext{max-width:1060px;text-wrap:balance}}

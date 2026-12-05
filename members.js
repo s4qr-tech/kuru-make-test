@@ -1,4 +1,4 @@
-// メンバー：入口／区分ごとの一覧／個人ページの描画（データは members-data.js）
+// メンバー：区分ごとの一覧／個人ページの描画（データは members-data.js）
 (function(){
   var M=window.KM_MEMBERS||[], Q=window.KM_QUESTIONS||[];
   var view=document.body.getAttribute('data-view'), qs=new URLSearchParams(location.search);
@@ -12,23 +12,26 @@
   function of(g){return M.filter(function(x){return x.group===g})}
   function url(x){return 'member.html?id='+encodeURIComponent(x.id)}
   function put(id,v){var e=document.getElementById(id);if(e)e.innerHTML=v}
-  function tab(g){[].forEach.call(document.querySelectorAll('.mtabs a'),function(a){var on=a.getAttribute('data-g')===g;a.classList.toggle('is-on',on);if(on)a.setAttribute('aria-current','true')})}
-
-  if(view==='index'){
-    [].forEach.call(document.querySelectorAll('[data-peek]'),function(el){
-      el.innerHTML=of(el.getAttribute('data-peek')).slice(0,3).map(function(x){return '<img src="'+esc(x.icon)+'" alt="">'}).join('');
-    });
-  }
+  function tab(g){[].forEach.call(document.querySelectorAll('.mtabs a'),function(a){var on=a.getAttribute('data-g')===g;a.classList.toggle('is-on',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
 
   if(view==='list'){
-    var g=G[qs.get('g')]?qs.get('g'):'current', info=G[g];
-    tab(g);
-    put('g-name',info.name);put('g-en',info.en);put('g-lead',info.lead);put('g-text',info.text+'<br>※ 掲載内容はすべてデモ（仮）です。【仮】');
-    document.title=info.name+'｜kuru.make';
-    put('m-grid',of(g).map(function(x){
-      return '<li><a href="'+url(x)+'"><span class="mav"><img src="'+esc(x.icon)+'" alt="" width="160" height="160" loading="lazy"></span>'+
-        '<span class="mcatch">'+esc(x.catch)+'</span><span class="mname">'+nm(x.name)+'</span></a></li>';
-    }).join(''));
+    var show=function(){
+      var q=new URLSearchParams(location.search).get('g'), g=G[q]?q:'current', info=G[g];
+      tab(g);
+      put('g-name',info.name);put('g-en',info.en);put('g-lead',info.lead);put('g-text',info.text+'<br>※ 掲載内容はすべてデモ（仮）です。【仮】');
+      put('m-grid',of(g).map(function(x){
+        return '<li><a href="'+url(x)+'"><span class="mav"><img src="'+esc(x.icon)+'" alt="" width="160" height="160" loading="lazy"></span>'+
+          '<span class="mcatch">'+esc(x.catch)+'</span><span class="mname">'+nm(x.name)+'</span></a></li>';
+      }).join(''));
+    };
+    [].forEach.call(document.querySelectorAll('.mtabs a'),function(a){
+      a.addEventListener('click',function(e){
+        if(e.metaKey||e.ctrlKey||e.shiftKey)return;
+        e.preventDefault();history.pushState(null,'',a.getAttribute('href'));show();
+      });
+    });
+    addEventListener('popstate',show);
+    show();
   }
 
   if(view==='detail'){
@@ -51,7 +54,7 @@
         '<h3 class="md-fq">FREE<br>QUESTION</h3>'+
         '<dl class="md-qa">'+Q.map(function(q,i){return '<dt>'+esc(q)+'</dt><dd>'+esc(x['a'+(i+1)])+'</dd>'}).join('')+'</dl>'+
       '</div>');
-    var back='member-list.html?g='+x.group;
+    var back='members.html?g='+x.group;
     document.getElementById('m-back').href=back;
     put('m-crumb','<a href="index.html">TOP</a><span>›</span><a href="members.html">メンバー</a><span>›</span><a href="'+back+'">'+gi.name+'</a><span>›</span><span aria-current="page">'+esc(x.name)+'</span>');
   }

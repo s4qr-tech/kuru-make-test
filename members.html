@@ -24,22 +24,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Noto+Sans+JP:wght@400;500;700&family=Barlow:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="about.css?v=110">
+<link rel="stylesheet" href="about.css?v=113">
 </head>
-<body data-page="members" data-view="index" data-tint="manual">
+<body data-page="members" data-view="list" data-tint="manual">
 
 <section class="page-head mhead"><h1>MEMBERS</h1><p>メンバー</p></section>
-<nav class="mjump" aria-label="ページ内の目次"><a href="#current">現役メンバー <span aria-hidden="true">↓</span></a><a href="#graduate">卒業メンバー <span aria-hidden="true">↓</span></a><a href="#advisor">顧問 <span aria-hidden="true">↓</span></a></nav>
+<nav class="mtabs" aria-label="メンバーの区分"><a href="members.html?g=current" data-g="current"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="8"/><path d="M9 42c0-11 6-17 15-17s15 6 15 17z"/></svg><span>現役メンバー</span></a><a href="members.html?g=graduate" data-g="graduate"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 45 14 24 23 3 14z"/><path d="M39 17v10"/><circle cx="24" cy="26" r="6"/><path d="M12 44c0-8 5-12 12-12s12 4 12 12z"/></svg><span>卒業メンバー</span></a><a href="members.html?g=advisor" data-g="advisor"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="13" r="8"/><circle cx="21" cy="13" r="2.5"/><circle cx="28" cy="13" r="2.5"/><path d="M9 42c0-11 6-17 15-17s15 6 15 17zM24 25v10"/></svg><span>顧問</span></a></nav>
 
-<section class="wrap msec mintro">
-  <h2 class="mttl">kuru.make メンバー<small>MEMBER</small></h2>
-  <p class="mlead"><span class="nb">立場も年齢もちがう人が、</span><span class="nb">同じ机を囲んでいます。</span></p>
-  <p class="mtext">和紙をちぎる時間には、上手い・下手がありません。学生も、先生も、施設の方も、となりに座れば同じ参加者です。ここでは、そんな kuru.make の仲間を紹介します。<br>※ 掲載している名前・画像・文章は、すべてデモ（仮）です。【仮】</p>
-  <div class="mcols">
-    <section id="current"><div class="micons" data-peek="current"></div><h3>現役メンバー</h3><p>いま一緒に活動している仲間です。訪問、準備、記録、広報など、それぞれの得意を持ち寄っています。</p><a class="mbtn" href="member-list.html?g=current">詳細<span class="sr">（現役メンバーの一覧）</span></a></section>
-    <section id="graduate"><div class="micons" data-peek="graduate"></div><h3>卒業メンバー</h3><p>活動を卒業したあとも、地域や職場から関わってくれている先輩たちです。</p><a class="mbtn" href="member-list.html?g=graduate">詳細<span class="sr">（卒業メンバーの一覧）</span></a></section>
-    <section id="advisor"><div class="micons" data-peek="advisor"></div><h3>顧問</h3><p>研究、安全、運営の面から、活動を見守り、助言してくださる方々です。</p><a class="mbtn" href="member-list.html?g=advisor">詳細<span class="sr">（顧問の一覧）</span></a></section>
-  </div>
+<section class="wrap msec mlist">
+  <h2 class="mttl"><span id="g-name">現役メンバー</span><small id="g-en">CURRENT MEMBER</small></h2>
+  <p class="mlead" id="g-lead"></p>
+  <p class="mtext" id="g-text"></p>
+  <ul class="mgrid" id="m-grid"></ul>
 </section>
 
 <section class="wrap msec tint" id="membership">
@@ -51,6 +47,6 @@
 
 <script src="site.js?v=17"></script>
 <script src="members-data.js?v=10"></script>
-<script src="members.js?v=8"></script>
+<script src="members.js?v=9"></script>
 </body>
 </html>
