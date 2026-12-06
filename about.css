@@ -1192,3 +1192,16 @@ body[data-page=top] .hd-logo img.hl-w{filter:none}
 .hd-logo img.hl-w{height:15px}
 .hd.scrolled .hd-logo img.hl-m{height:26px}
 @media (max-width:900px){.hd-logo img.hl-m{height:28px}.hd-logo img.hl-w{height:13px}.hd.scrolled .hd-logo img.hl-m{height:24px}}
+
+/* ===== スマホだけ：和紙をもっと白く、ヘッダーのロゴを見やすく（PCは変えない） ===== */
+@media (max-width:900px){
+  :root{--bg:#f6f5f2;--paper:#f6f5f2}
+  body,body[data-page=top],body[data-page=news]{background-color:#f6f5f2;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8 0.07' numOctaves='3' seed='7' result='n'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.45  0 0 0 0 0.42  0 0 0 0 0.37  0 0 0 0.55 -0.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23f%29' opacity='.24'/%3E%3C/svg%3E");background-size:360px 360px}
+  body[data-page=top] .top{background:
+    linear-gradient(rgba(255,255,253,.6),rgba(255,255,253,.6)),
+    repeating-linear-gradient(90deg,rgba(100,90,76,.11) 0 1px,transparent 1px 168px),
+    repeating-linear-gradient(0deg,rgba(100,90,76,.09) 0 1px,transparent 1px 224px),
+    url("assets/unryu.jpg?v=7") 0 0/1100px 1100px,
+    #eae9e5}
+  .hd:not(.scrolled) .hd-logo{gap:9px}
+}
