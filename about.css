@@ -1177,3 +1177,18 @@ body[data-view=list] .mlist .mgrid{margin-top:32px}
   body[data-view=list] .mlist .mgrid{margin-top:24px}
 }
 @media (min-width:901px){body[data-view=list] .mlist .mtext{max-width:1060px;text-wrap:balance}}
+
+/* ロゴの文字：少し大きく・濃く（画像側で線を太く、墨色に）。TOPの暗くする補正は不要になったので外す */
+.hd-logo img.hl-w{height:16px}
+body[data-page=top] .hd-logo img.hl-w{filter:none}
+@media (max-width:900px){.hd-logo img.hl-w{height:13px}}
+
+/* ロゴの文字：サイズを下げる（文字の間隔は画像側で詰めた） */
+.hd-logo img.hl-w{height:13px}
+@media (max-width:900px){.hd-logo img.hl-w{height:11px}}
+
+/* ロゴ：マークを小さく、文字を+2px */
+.hd-logo img.hl-m{height:34px}
+.hd-logo img.hl-w{height:15px}
+.hd.scrolled .hd-logo img.hl-m{height:26px}
+@media (max-width:900px){.hd-logo img.hl-m{height:28px}.hd-logo img.hl-w{height:13px}.hd.scrolled .hd-logo img.hl-m{height:24px}}

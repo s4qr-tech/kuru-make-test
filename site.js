@@ -27,14 +27,14 @@
   function a(l,k,cls){var key=k.replace('.html','');return '<a href="'+k+'"'+(cls||page===key?' class="'+[cls,page===key?'is-on':''].join(' ').trim()+'"':'')+'>'+l+'</a>'}
   var html =
     '<header class="hd" id="hd">'+
-      '<a class="hd-logo" href="index.html" aria-label="kuru.make トップ"><img class="hl-m" src="assets/mark.png?v=2" alt="" width="62" height="40"><span><img class="hl-w" src="assets/wordmark.png?v=2" alt="" width="142" height="14"></span></a>'+
+      '<a class="hd-logo" href="index.html" aria-label="kuru.make トップ"><img class="hl-m" src="assets/mark.png?v=2" alt="" width="62" height="40"><span><img class="hl-w" src="assets/wordmark.png?v=4" alt="" width="115" height="15"></span></a>'+
       '<nav class="hd-nav" aria-label="メイン">'+nav.map(function(n){return a(n[0],n[1])}).join('')+sub.map(function(n){return a(n[0],n[1],'sub')}).join('')+'</nav>'+
       '<button class="hd-burger" id="burger" aria-label="メニュー" aria-expanded="false"><i></i><i></i></button>'+
     '</header>'+
     '<div class="drawer" id="drawer" hidden>'+nav.concat(more).map(function(n){return '<a href="'+n[1]+'">'+n[0]+'</a>'}).join('')+'</div>';
   document.body.insertAdjacentHTML('afterbegin', html);
   document.body.insertAdjacentHTML('beforeend',
-    '<footer class="ft"><div class="fl2">'+nav.concat([['会員一覧','supporters.html']]).map(function(n){return '<a href="'+n[1]+'">'+n[0]+'</a>'}).join('')+'</div><p>© 2026 kuru.make.</p></footer>'+
+    '<footer class="ft"><div class="fl2">'+nav.concat([['会員一覧','supporters.html']]).map(function(n){return '<a href="'+n[1]+'">'+n[0]+'</a>'}).join('')+'</div><p>© kuru.make NPO</p></footer>'+
     '<a class="totop" href="#" aria-label="ページの先頭へ"><svg viewBox="0 0 36 24" width="36" height="24"><path d="M0 12 L18 1 L36 12 M18 1 V24" fill="none" stroke="currentColor" stroke-width="1"/></svg></a>');
 
   var hd=document.getElementById('hd'),b=document.getElementById('burger'),d=document.getElementById('drawer');
