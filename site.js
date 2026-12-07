@@ -21,7 +21,7 @@
 
   // ---- 共通パーツ ----
   var page = document.body.getAttribute('data-page') || '';
-  var nav = [['ABOUT','about.html'],['FACILITIES','facilities.html'],['RESEARCH','research.html'],['MEMBERS','members.html'],['HISTORY','history.html'],['NEWS','news.html'],['SUPPORT・CONTACT','support.html']];
+  var nav = [['理念','about.html'],['施設','facilities.html'],['研究','research.html'],['メンバー','members.html'],['活動紹介','history.html'],['お知らせ','news.html'],['ご連絡','support.html']];
   var sub = [];
   var more = [];
   function a(l,k,cls){var key=k.replace('.html','');return '<a href="'+k+'"'+(cls||page===key?' class="'+[cls,page===key?'is-on':''].join(' ').trim()+'"':'')+'>'+l+'</a>'}

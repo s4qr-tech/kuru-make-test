@@ -1205,3 +1205,12 @@ body[data-page=top] .hd-logo img.hl-w{filter:none}
     #eae9e5}
   .hd:not(.scrolled) .hd-logo{gap:9px}
 }
+
+/* 目次を日本語化：日本語フォントで、読みやすい大きさに */
+.hd-nav,.drawer,.ft .fl2{font-family:var(--ja)}
+.hd-nav{font-size:14px;letter-spacing:.1em;gap:34px}
+.ft .fl2{font-size:13px;letter-spacing:.1em}
+.drawer a{letter-spacing:.08em}
+
+/* ページ上部の大見出しを日本語に：日本語フォントと大きさ */
+.page-head h1{font-family:var(--ja);font-weight:700;font-size:clamp(38px,5.4vw,80px);line-height:1.2;letter-spacing:.08em}
