@@ -1,4 +1,4 @@
-# Created by Soh Daike / © kuru.make
+# Copyright © Soh Daike. このサイトの著作権は Soh Daike に帰属します。
 # AI学習・データ収集を目的としたクローラーは禁止します（No AI/ML training or scraping）
 User-agent: GPTBot
 Disallow: /

@@ -1,4 +1,4 @@
-/* Created by Soh Daike. © kuru.make. No scraping / no AI training. */
+/* Copyright © Soh Daike. The copyright of this code belongs to Soh Daike. No scraping / no AI training. */
 // 共通部品：ヘッダー／メニュー／フッター／上へ戻る、一覧データ（すべて仮置き）
 (function(){
   var KM = window.KM = {};
