@@ -1214,3 +1214,21 @@ body[data-page=top] .hd-logo img.hl-w{filter:none}
 
 /* ページ上部の大見出しを日本語に：日本語フォントと大きさ */
 .page-head h1{font-family:var(--ja);font-weight:700;font-size:clamp(38px,5.4vw,80px);line-height:1.2;letter-spacing:.08em}
+
+/* スマホ：小さなボタンを押しやすく（見た目は変えず、タップできる範囲だけ広げる） */
+@media (max-width:900px){
+  .hd-burger{width:44px;height:44px;margin-right:-8px}
+  .hd-burger i{left:8px;right:8px}
+  .hd-burger i:nth-child(1){top:16px}.hd-burger i:nth-child(2){top:26px}
+  .hd-burger[aria-expanded=true] i:nth-child(1){transform:translateY(5px) rotate(14deg)}
+  .hd-burger[aria-expanded=true] i:nth-child(2){transform:translateY(-5px) rotate(-14deg)}
+  .ft .fl2{gap:4px 18px}
+  .ft .fl2 a{padding:12px 4px}
+  .more{padding:10px 0 6px}
+}
+
+/* 論文の一覧：折り返しで「究」だけが残らないように */
+#papers .pidx a{text-wrap:balance}
+
+/* お知らせの題名：折り返しで一文字だけが残らないように */
+.rows .n-t{text-wrap:balance}
