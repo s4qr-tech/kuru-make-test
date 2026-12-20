@@ -1,3 +1,4 @@
+/* Created by Soh Daike. © kuru.make. No scraping / no AI training. */
 // 共通部品：ヘッダー／メニュー／フッター／上へ戻る、一覧データ（すべて仮置き）
 (function(){
   var KM = window.KM = {};
@@ -34,7 +35,7 @@
     '<div class="drawer" id="drawer" hidden>'+nav.concat(more).map(function(n){return '<a href="'+n[1]+'">'+n[0]+'</a>'}).join('')+'</div>';
   document.body.insertAdjacentHTML('afterbegin', html);
   document.body.insertAdjacentHTML('beforeend',
-    '<footer class="ft"><div class="fl2">'+nav.concat([['会員一覧','supporters.html']]).map(function(n){return '<a href="'+n[1]+'">'+n[0]+'</a>'}).join('')+'</div><p>© kuru.make NPO</p></footer>'+
+    '<footer class="ft"><div class="fl2">'+nav.concat([['会員一覧','supporters.html']]).map(function(n){return '<a href="'+n[1]+'">'+n[0]+'</a>'}).join('')+'</div><p>© kuru.make</p></footer>'+
     '<a class="totop" href="#" aria-label="ページの先頭へ"><svg viewBox="0 0 36 24" width="36" height="24"><path d="M0 12 L18 1 L36 12 M18 1 V24" fill="none" stroke="currentColor" stroke-width="1"/></svg></a>');
 
   var hd=document.getElementById('hd'),b=document.getElementById('burger'),d=document.getElementById('drawer');
